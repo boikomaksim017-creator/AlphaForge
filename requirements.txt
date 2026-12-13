@@ -1,5 +1,0 @@
-PySide6
-Pillow
-numpy
-scipy
-rembg[cpu]>=2.0.67
