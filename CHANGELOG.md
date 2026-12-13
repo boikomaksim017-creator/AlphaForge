@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.39.0 — First Public Windows Release preparation
+
+- Synchronize application, installer and portable package versions.
+- Add bilingual release notes and final Windows validation checklist.
+- Preserve 0.38.2 image processing and AI runtime behavior.
+- Windows binaries and third-party compliance remain subject to maintainer validation.
+
+## 0.38.2 — AI Runtime Optimization
+
+- Low memory default for new users; explicit ONNX allocation and thread settings.
+- Child RSS and peak diagnostics, between-frame memory-based recycling.
+- Localized initialization, result preparation and release stages.
+
+## 0.38.1
+
+- Isolate AI inference in a recyclable process; bounded RAM result cache.
+- Add AI memory modes and manual release.
+
+
 ## 0.37.0 — 2026-12-13
 - Public repository preparation, MIT license for original code, bilingual documentation, CI and release checklist.
 - Correct stale version labels. No intended image-processing changes.
@@ -43,3 +62,7 @@
 0.34.1: Editor history integration and bilingual tooltips. Crop/reference history is transient. Windows GUI validation pending.
 
 0.35: Working frame ordering, custom names, collision-safe batch PNG export, bilingual help.
+
+## 0.38.0
+- Added Windows packaging configuration, installer and manual CI build.
+- No editor algorithm changes.

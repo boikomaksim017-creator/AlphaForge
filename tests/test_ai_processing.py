@@ -22,7 +22,7 @@ class AIProcessingTests(unittest.TestCase):
         self.calls = 0
         self.events = []
         self.settings = dict(bg=True, force=False, solid=0, cut=0, edge=0, bg_method=2)
-        self.processor = ImageProcessor()
+        self.processor = ImageProcessor(ai=SimpleNamespace(infer=lambda image, model, notify: self.remove(image, model)))
         fake = SimpleNamespace(remove=self.remove, new_session=lambda model: model)
         for context in (patch.dict(sys.modules, {'rembg': fake}),
                         patch('alphaforge.processing.AI_CACHE', self.root)):
@@ -56,7 +56,7 @@ class AIProcessingTests(unittest.TestCase):
         self.settings['cut'] = 1
         self.prepare()
         self.assertIn('ram_cache', self.events)
-        self.processor = ImageProcessor()
+        self.processor = ImageProcessor(ai=SimpleNamespace(infer=lambda image, model, notify: self.remove(image, model)))
         self.prepare()
         self.assertIn('disk_cache', self.events)
         self.assertEqual(self.calls, 1)

@@ -39,6 +39,41 @@ class ApplicationMenu(QMenuBar):
         self.action(tools, 'button.animation', window.animation)
         settings = self.addMenu(tr('menu.settings'))
         self.action(settings, 'workspace.reset', window.workspace.reset_layout)
+        from .processing import processor
+        from PySide6.QtCore import QSettings
+        from PySide6.QtGui import QActionGroup
+        memory_store = QSettings('AlphaForge', 'AI')
+        mode = memory_store.value('memory_mode', 'low', type=str)
+        processor.ai.set_mode(mode if mode in ('low', 'balanced', 'performance') else 'low')
+        memory = settings.addMenu(tr('ai.memory'))
+        memory_group = QActionGroup(self)
+        memory_group.setExclusive(True)
+
+        def change_memory(mode):
+            if window.worker and window.worker.isRunning():
+                return
+            processor.ai.set_mode(mode)
+            memory_store.setValue('memory_mode', mode)
+            memory_store.sync()
+
+        for mode in ('low', 'balanced', 'performance'):
+            action = memory.addAction(tr('ai.memory_' + mode))
+            action.setCheckable(True)
+            action.setChecked(processor.ai.mode == mode)
+            action.setToolTip(tr('ai.memory_' + mode + '_hint'))
+            memory_group.addAction(action)
+            action.triggered.connect(lambda checked=False, m=mode: change_memory(m))
+        memory.setToolTipsVisible(True)
+        memory.aboutToShow.connect(lambda: [a.setEnabled(not (window.worker and window.worker.isRunning())) for a in memory_group.actions()])
+
+        def release_memory():
+            if window.worker and window.worker.isRunning():
+                return
+            processor.ai.release()
+            window.status.setText(tr('ai.memory_released'))
+
+        self.action(memory, 'ai.memory_release', release_memory)
+
         from .history_preferences import show_history_preferences
         self.action(settings, 'history.preferences', lambda: show_history_preferences(window))
         self.auto_restore = QAction(tr('window.auto_restore'), self)

@@ -8,6 +8,7 @@ MIT applies to original AlphaForge code, not automatically to dependencies, mode
 | Pillow | HPND-style | https://github.com/python-pillow/Pillow |
 | NumPy | BSD-3-Clause | https://github.com/numpy/numpy |
 | SciPy | BSD-3-Clause | https://github.com/scipy/scipy |
+| psutil | BSD-3-Clause (verify version) | https://github.com/giampaolo/psutil |
 | rembg | MIT | https://github.com/danielgatis/rembg |
 | ONNX Runtime (transitive CPU runtime) | MIT | https://github.com/microsoft/onnxruntime |
 

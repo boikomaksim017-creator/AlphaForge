@@ -27,7 +27,7 @@ class Window(HistoryMixin, ClipboardMixin, ProjectMixin, SessionMixin, ProfilesM
     def __init__(self):
         super().__init__()
         self.session_store=SessionStore()
-        self.setWindowTitle('AlphaForge v0.37.0')
+        self.setWindowTitle('AlphaForge v0.39.0')
         self.resize(1250,720)
         self.frame_settings={}
         self.frame_names = {}

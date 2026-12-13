@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 import numpy as np
 from .storage import AI_CACHE
+from .ai_process import AIProcess
 
 AI_MODELS = ("u2net", "isnet-general-use", "birefnet-general", "birefnet-general-lite")
 LOGGER = logging.getLogger(__name__)
@@ -50,8 +51,8 @@ def remove_color(im,color,tolerance,external=False,protect=0,holes=0,smooth=0):
     return Image.fromarray(a)
 
 class ImageProcessor:
-    def __init__(self):
-        self.sessions = {}
+    def __init__(self, ai=None):
+        self.ai = ai if ai is not None else AIProcess()
         self.cache = {}
         self.prepared = {}
         self.prepared_bytes = 0
@@ -128,15 +129,8 @@ class ImageProcessor:
                 except (OSError, ValueError):
                     pass
         if result is None:
-            from rembg import remove, new_session
-
-            if model not in self.sessions:
-                notify("loading", model)
-                self.sessions.clear()
-                self.sessions[model] = new_session(model)
-            notify("processing", model)
             started = time.monotonic()
-            result = remove(original.convert("RGB"), session=self.sessions[model]).convert("RGBA")
+            result = self.ai.infer(original, model, notify)
             if result.size != original.size:
                 raise ValueError("AI output dimensions differ from input")
             LOGGER.info("AI inference %s: %.3f s", model, time.monotonic() - started)
@@ -147,9 +141,13 @@ class ImageProcessor:
             except OSError:
                 LOGGER.warning("Unable to write AI cache", exc_info=True)
             notify("inferred", model)
-        self.cache[digest] = result.copy()
-        if len(self.cache) > 32:
-            self.cache.pop(next(iter(self.cache)))
+        self.cache.pop(digest, None)
+        size = result.width * result.height * 4
+        if size <= 64 * 1024 * 1024:
+            while self.cache and (len(self.cache) >= 32 or size + sum(
+                    im.width * im.height * 4 for im in self.cache.values()) > 64 * 1024 * 1024):
+                self.cache.pop(next(iter(self.cache)))
+            self.cache[digest] = result.copy()
         output = result.copy()
         # Multiply coverage rather than replacing pre-existing transparency.
         from PIL import ImageChops

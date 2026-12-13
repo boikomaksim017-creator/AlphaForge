@@ -5,7 +5,7 @@
 ![AlphaForge logo](alphaforge/assets/logo.png)
 
 A local desktop editor for preparing 2D game assets. Created by **Blindboy007**.
-Version 0.37.0 is a source-release preparation milestone, not a validated Windows binary.
+Version 0.39.0 prepares the first public Windows distribution. Windows binaries require final validation.
 
 ## Features
 
@@ -13,6 +13,10 @@ Version 0.37.0 is a source-release preparation milestone, not a validated Window
 - Frame cropping, transforms, reference overlays and pivot guides.
 - Animation preview, frame ordering, PNG export and sprite atlases.
 - Project archives, undo/redo, English and Russian UI and offline help.
+
+## Windows distribution
+
+After publication, download the installer or portable ZIP from [GitHub Releases](https://github.com/boikomaksim017-creator/AlphaForge/releases). Extract the entire portable folder before running AlphaForge.exe. Python is not required for the packaged application. AI models download separately on first use.
 
 ## Run from source (Windows)
 
@@ -35,3 +39,6 @@ See [architecture](docs/ARCHITECTURE.md), [coding standards](CODING_STANDARDS.md
 ## License
 
 Original AlphaForge code: [MIT](LICENSE). Dependencies and downloaded model weights have separate terms; see [third-party notices](THIRD_PARTY_NOTICES.md). No Windows executable is included in this source archive.
+
+## Windows builds
+See [build instructions](docs/BUILD_WINDOWS.md).

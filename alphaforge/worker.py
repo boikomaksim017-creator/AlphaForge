@@ -27,6 +27,10 @@ class Worker(QThread):
         self.index=index
         self.folder=folder
     def run(self):
+        with processor.ai.batch():
+            self.run_batch()
+
+    def run_batch(self):
         try:
             s=self.s
             configs=[self.per_frame[p] for p in self.paths]

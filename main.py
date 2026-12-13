@@ -1,3 +1,8 @@
+import multiprocessing
+
+if __name__ == "__main__":
+    multiprocessing.freeze_support()
+
 import sys
 import time
 from pathlib import Path
@@ -25,7 +30,7 @@ if __name__=='__main__':
     splash=QSplashScreen(logo,Qt.WindowStaysOnTopHint)
     splash.show()
     started=time.monotonic()
-    splash.showMessage(tr("app.loading")+"  v0.37.0",Qt.AlignBottom|Qt.AlignHCenter,Qt.white)
+    splash.showMessage(tr("app.loading")+"  v0.39.0",Qt.AlignBottom|Qt.AlignHCenter,Qt.white)
     app.processEvents()
     from alphaforge.window import Window
     window=Window()

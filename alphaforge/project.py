@@ -70,7 +70,7 @@ class ProjectMixin:
         return self.project_baseline is not None and self.fingerprint()!=self.project_baseline
     def update_project_title(self):
         name=Path(self.project_path).name if self.project_path else tr('project.untitled')
-        self.setWindowTitle('AlphaForge v0.37.0 — '+name+(' *' if self.dirty() else ''))
+        self.setWindowTitle('AlphaForge v0.39.0 — '+name+(' *' if self.dirty() else ''))
     def mark_project_clean(self):
         self.project_baseline=self.fingerprint()
         self.update_project_title()

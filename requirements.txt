@@ -3,3 +3,4 @@ Pillow
 numpy
 scipy
 rembg[cpu]>=2.0.67
+psutil>=5.9

@@ -156,6 +156,8 @@ class SessionMixin:
             self.status.setText(tr('session.closeEvent'))
         else:
             if self.confirm_project() and self.save_session():
+                from .processing import processor
+                processor.ai.release()
                 e.accept()
             else:
                 e.ignore()
